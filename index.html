@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Levia — The Full Stack for a New Digital Economy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+:root {
+  --blue: #3b9eff; --black: #000000; --dark: #0a0a0a; --white: #ffffff;
+  --off-white: #fafafa; --bg-gray: #f0f0ef; --panel-bg: #0e1118;
+  --muted: rgba(0,0,0,0.38); --border: rgba(0,0,0,0.1);
+  --border-dot: rgba(0,0,0,0.18); --panel-border: rgba(255,255,255,0.09);
+  --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --qp-green: #00d47e; --qp-amber: #f59e0b; --qp-red: #ef4444;
+}
+body { font-family: var(--font); background: var(--white); color: var(--black); overflow-x: hidden; }
+
+/* ANNOUNCE */
+.announce { background: var(--blue); color: #fff; font-size: 13px; font-weight: 500; text-align: center; padding: 9px 48px; position: relative; letter-spacing: -0.01em; }
+.announce-x { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); background: none; border: none; color: rgba(255,255,255,0.7); font-size: 20px; cursor: pointer; line-height: 1; padding: 0; }
+
+/* NAV */
+nav { background: var(--black); height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; position: sticky; top: 0; z-index: 200; }
+.nav-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #fff; font-size: 17px; font-weight: 700; letter-spacing: -0.03em; }
+.nav-logo svg { width: 22px; height: 22px; flex-shrink: 0; }
+.nav-center { display: flex; align-items: center; gap: 2px; }
+.nav-item { display: flex; align-items: center; gap: 5px; color: rgba(255,255,255,0.72); font-size: 13.5px; font-weight: 500; padding: 6px 13px; border-radius: 6px; letter-spacing: -0.01em; transition: color .15s, background .15s; cursor: pointer; background: none; border: none; font-family: var(--font); }
+.nav-item:hover { color: #fff; background: rgba(255,255,255,0.08); }
+.nav-plus { font-size: 14px; opacity: 0.45; font-weight: 300; margin-left: -2px; }
+.nav-cta { background: var(--blue); color: #fff; font-size: 13.5px; font-weight: 600; padding: 7px 18px; border-radius: 7px; text-decoration: none; letter-spacing: -0.02em; transition: opacity .15s; white-space: nowrap; }
+.nav-cta:hover { opacity: 0.88; }
+
+/* EYEBROW */
+.eyebrow { font-family: var(--mono); font-size: 11.5px; color: var(--muted); padding: 9px 28px; border-bottom: 0.5px solid var(--border); background: var(--white); }
+
+/* HERO */
+.hero { padding: 52px 28px 80px; background: var(--white); }
+.hero-text { font-size: clamp(44px, 6.2vw, 90px); font-weight: 800; line-height: 1.02; letter-spacing: -0.04em; color: var(--black); }
+.chip { display: inline-flex; align-items: center; gap: 0; background: var(--blue); color: #fff; border-radius: 12px; vertical-align: middle; position: relative; top: -3px; overflow: hidden; white-space: nowrap; cursor: default; }
+.chip-icon-box { display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.15); height: 100%; padding: 0 14px; flex-shrink: 0; }
+.chip-icon-box svg { width: clamp(26px, 3vw, 44px); height: clamp(26px, 3vw, 44px); }
+.chip-label { padding: 0 18px 0 14px; font-size: clamp(42px, 5.8vw, 86px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
+.chip-swap { display: inline-block; overflow: hidden; vertical-align: bottom; }
+.chip-word { display: block; animation: word-in 0.38s cubic-bezier(0.22,1,0.36,1) forwards; }
+.chip-word.exiting { animation: word-out 0.3s ease-in forwards; }
+@keyframes word-in  { from { transform: translateY(110%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes word-out { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-110%); opacity: 0; } }
+
+/* FEATURES */
+.features-section { background: var(--bg-gray); }
+.feature-row { display: flex; align-items: center; justify-content: space-between; padding: 44px 48px; border-bottom: 1.5px dotted var(--border-dot); cursor: pointer; transition: background .2s; overflow: hidden; }
+.feature-row:first-child { border-top: 1.5px dotted var(--border-dot); }
+.feature-row:hover { background: rgba(0,0,0,0.02); }
+.feat-title { font-size: clamp(34px, 4vw, 58px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--black); display: flex; flex-wrap: wrap; gap: 0; }
+.char { display: inline-block; opacity: 0; transform: translateX(-16px); transition: opacity 0s, transform 0s; }
+.char.space { width: 0.28em; }
+.char.revealed { opacity: 1; transform: translateX(0); transition: opacity 0.32s ease, transform 0.32s ease; }
+.feat-icon { width: 66px; height: 66px; background: var(--blue); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-left: 40px; opacity: 0; transform: scale(0.88); transition: opacity 0.4s ease, transform 0.4s ease; }
+.feat-icon.revealed { opacity: 1; transform: scale(1); }
+.feat-icon svg { width: 28px; height: 28px; }
+.feat-icon:hover { transform: scale(1.06) !important; }
+
+/* STACK */
+.stack-section { background: var(--dark); padding: 80px 52px 100px; }
+.stack-section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); margin-bottom: 14px; }
+.stack-section-h2 { font-size: clamp(38px, 4vw, 58px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; color: #fff; margin-bottom: 72px; }
+.stack-rows { display: flex; flex-direction: column; gap: 0; }
+.stack-row-item { display: grid; grid-template-columns: 1fr 460px; gap: 0; border-top: 0.5px solid rgba(255,255,255,0.07); padding: 52px 0; align-items: center; }
+.stack-row-item:last-child { border-bottom: 0.5px solid rgba(255,255,255,0.07); }
+.stack-info { padding-right: 56px; }
+.s-num { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: rgba(255,255,255,0.22); margin-bottom: 14px; font-family: 'Courier New', monospace; }
+.s-name { font-size: clamp(32px, 3.8vw, 52px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.0; color: #fff; margin-bottom: 12px; }
+.s-desc { font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.36); line-height: 1.6; letter-spacing: -0.01em; max-width: 340px; }
+.s-tag { display: inline-block; margin-top: 16px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); background: rgba(59,158,255,0.1); border: 0.5px solid rgba(59,158,255,0.25); padding: 4px 12px; border-radius: 999px; }
+.stack-panel { border: 0.5px solid var(--panel-border); border-radius: 12px; overflow: hidden; background: var(--panel-bg); }
+.panel-hdr { display: flex; align-items: center; border-bottom: 0.5px solid var(--panel-border); height: 44px; }
+.panel-hdr-num { width: 52px; height: 100%; display: flex; align-items: center; justify-content: center; border-right: 0.5px solid var(--panel-border); font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.4); font-family: 'Courier New', monospace; letter-spacing: 0.04em; flex-shrink: 0; }
+.panel-hdr-title { padding: 0 14px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.35); font-family: 'Courier New', monospace; }
+.panel-canvas-wrap { height: 240px; overflow: hidden; background: #080c12; position: relative; }
+.panel-canvas-wrap canvas { width: 100%; height: 100%; display: block; }
+.panel-ftr { display: flex; align-items: center; height: 46px; border-top: 0.5px solid var(--panel-border); }
+.panel-ftr-icon { width: 52px; height: 100%; display: flex; align-items: center; justify-content: center; border-right: 0.5px solid var(--panel-border); flex-shrink: 0; }
+.panel-ftr-icon svg { width: 19px; height: 19px; }
+.panel-ftr-name { padding: 0 14px; font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.7); letter-spacing: -0.02em; }
+
+/* INDUSTRY */
+.industry-section { padding: 80px 52px; background: var(--white); }
+.section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); margin-bottom: 14px; }
+.section-h2 { font-size: clamp(34px, 3.8vw, 54px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 16px; }
+.section-sub { font-size: 15px; color: var(--muted); font-weight: 400; line-height: 1.65; max-width: 500px; margin-bottom: 48px; letter-spacing: -0.01em; }
+.industry-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
+.ind-card { border: 0.5px solid var(--border); border-radius: 14px; padding: 36px; cursor: pointer; transition: all .25s; position: relative; overflow: hidden; }
+.ind-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2.5px; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform .28s; }
+.ind-card:hover { border-color: rgba(59,158,255,0.35); transform: translateY(-3px); }
+.ind-card:hover::before { transform: scaleX(1); }
+.ind-num { font-size: 10.5px; color: var(--muted); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 14px; }
+.ind-title { font-size: 26px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 18px; }
+.ind-list { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 24px; }
+.ind-list li { font-size: 13.5px; color: rgba(0,0,0,0.55); display: flex; align-items: center; gap: 9px; letter-spacing: -0.01em; }
+.ind-list li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--blue); flex-shrink: 0; }
+.ind-link { font-size: 13px; font-weight: 700; color: var(--blue); letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: 4px; }
+.ind-link-arr { display: inline-block; transition: transform .18s; }
+.ind-card:hover .ind-link-arr { transform: translateX(3px); }
+
+/* GET STARTED */
+.gs-section { background: #f5f5f4; padding: 80px 52px; border-top: 0.5px solid var(--border); }
+.gs-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 48px; }
+.gs-card { background: var(--white); border: 0.5px solid var(--border); border-radius: 14px; padding: 28px 22px; cursor: pointer; transition: border-color .2s, transform .22s; display: flex; flex-direction: column; gap: 10px; }
+.gs-card:hover { border-color: rgba(59,158,255,0.4); transform: translateY(-2px); }
+.gs-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(59,158,255,0.08); border: 0.5px solid rgba(59,158,255,0.2); display: flex; align-items: center; justify-content: center; margin-bottom: 4px; }
+.gs-icon svg { width: 16px; height: 16px; }
+.gs-card h4 { font-size: 14px; font-weight: 700; letter-spacing: -0.03em; }
+.gs-card p { font-size: 12.5px; color: var(--muted); line-height: 1.6; flex: 1; letter-spacing: -0.01em; }
+.gs-link { font-size: 12.5px; font-weight: 700; color: var(--blue); letter-spacing: -0.01em; }
+
+/* FOOTER */
+footer { background: var(--black); padding: 56px 52px 32px; }
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr; gap: 36px; margin-bottom: 48px; padding-bottom: 40px; border-bottom: 0.5px solid rgba(255,255,255,0.07); }
+.footer-logo { color: #fff; font-size: 17px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 10px; }
+.footer-desc { font-size: 12.5px; color: rgba(255,255,255,0.36); line-height: 1.6; }
+.footer-col h5 { font-size: 10.5px; font-weight: 700; color: rgba(255,255,255,0.28); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.footer-col a { font-size: 13px; color: rgba(255,255,255,0.46); text-decoration: none; letter-spacing: -0.01em; transition: color .15s; }
+.footer-col a:hover { color: #fff; }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: rgba(255,255,255,0.26); }
+.footer-socials { display: flex; gap: 18px; }
+.footer-socials a { color: rgba(255,255,255,0.26); text-decoration: none; font-size: 12px; transition: color .15s; }
+.footer-socials a:hover { color: rgba(255,255,255,0.7); }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ═══════════════════════════════════════════
+   QUANTUMPAY SECTION
+═══════════════════════════════════════════ */
+.qp-section { background: #02060f; padding: 100px 52px 120px; position: relative; overflow: hidden; }
+.qp-section::after { content: ''; position: absolute; top: -200px; left: 50%; transform: translateX(-50%); width: 800px; height: 500px; background: radial-gradient(ellipse, rgba(59,158,255,0.06) 0%, transparent 70%); pointer-events: none; z-index: 0; }
+.qp-inner { position: relative; z-index: 1; }
+
+/* Header */
+.qp-header { margin-bottom: 64px; }
+.qp-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); background: rgba(59,158,255,0.08); border: 0.5px solid rgba(59,158,255,0.22); padding: 5px 14px; border-radius: 999px; margin-bottom: 20px; }
+.qp-eyebrow-dot { width: 5px; height: 5px; background: var(--blue); border-radius: 50%; animation: pulse-dot 2s ease-in-out infinite; }
+@keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.7)} }
+.qp-h1 { font-size: clamp(38px, 4.5vw, 64px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.02; color: #fff; margin-bottom: 18px; }
+.qp-h1 .accent { color: var(--blue); }
+.qp-sub { font-size: 15px; color: rgba(255,255,255,0.38); line-height: 1.7; max-width: 480px; letter-spacing: -0.01em; }
+
+/* Main grid */
+.qp-grid { display: grid; grid-template-columns: 1fr 360px; gap: 18px; margin-bottom: 18px; }
+
+/* Feed card */
+.qp-feed-card { background: #080d17; border: 0.5px solid rgba(255,255,255,0.07); border-radius: 16px; overflow: hidden; }
+.qp-card-hdr { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 0.5px solid rgba(255,255,255,0.05); }
+.qp-card-title { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; text-transform: uppercase; font-family: var(--mono); }
+.qp-live-badge { display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; color: var(--qp-green); letter-spacing: 0.08em; text-transform: uppercase; }
+.qp-live-dot { width: 6px; height: 6px; background: var(--qp-green); border-radius: 50%; animation: live-blink 1.4s ease-in-out infinite; }
+@keyframes live-blink { 0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,212,126,0.5)} 50%{opacity:0.5;box-shadow:0 0 0 5px rgba(0,212,126,0)} }
+
+.qp-feed { min-height: 290px; }
+.qp-txn { display: flex; align-items: center; gap: 12px; padding: 11px 20px; border-bottom: 0.5px solid rgba(255,255,255,0.03); animation: txn-in 0.32s cubic-bezier(0.22,1,0.36,1) both; transition: background .15s; }
+.qp-txn:hover { background: rgba(255,255,255,0.02); }
+@keyframes txn-in { from{opacity:0;transform:translateX(-10px)} to{opacity:1;transform:translateX(0)} }
+.qp-txn-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; }
+.qp-txn-icon.fiat   { background: rgba(59,158,255,0.1); }
+.qp-txn-icon.crypto { background: rgba(245,158,11,0.1); }
+.qp-txn-icon.hybrid { background: rgba(0,212,126,0.1); }
+.qp-txn-info { flex: 1; min-width: 0; }
+.qp-txn-ref { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.65); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qp-txn-meta { font-size: 10px; color: rgba(255,255,255,0.22); margin-top: 2px; font-family: var(--mono); }
+.qp-txn-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+.qp-txn-amount { font-size: 12px; font-weight: 700; letter-spacing: -0.02em; }
+.qp-badge { font-size: 9px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; }
+.qp-badge.approve { color: var(--qp-green); background: rgba(0,212,126,0.1); }
+.qp-badge.flag    { color: var(--qp-amber); background: rgba(245,158,11,0.1); }
+.qp-badge.block   { color: var(--qp-red);   background: rgba(239,68,68,0.1); }
+
+.qp-feed-footer { padding: 14px 20px; border-top: 0.5px solid rgba(255,255,255,0.05); display: flex; align-items: center; gap: 20px; }
+.qp-fstat { display: flex; flex-direction: column; gap: 2px; }
+.qp-fstat-val { font-size: 16px; font-weight: 700; color: #fff; letter-spacing: -0.04em; }
+.qp-fstat-lbl { font-size: 9.5px; color: rgba(255,255,255,0.25); text-transform: uppercase; letter-spacing: 0.07em; }
+.qp-divider { width: 0.5px; height: 26px; background: rgba(255,255,255,0.06); }
+
+/* Right column */
+.qp-right { display: flex; flex-direction: column; gap: 14px; }
+
+/* Risk card */
+.qp-risk-card { background: #080d17; border: 0.5px solid rgba(255,255,255,0.07); border-radius: 16px; overflow: hidden; flex: 1; }
+.qp-risk-body { padding: 18px 20px; }
+.qp-risk-label { font-size: 10px; color: rgba(255,255,255,0.25); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+.qp-risk-score-row { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 14px; }
+.qp-risk-num { font-size: 44px; font-weight: 800; color: #fff; letter-spacing: -0.05em; line-height: 1; }
+.qp-risk-unit { font-size: 12px; color: rgba(255,255,255,0.25); margin-bottom: 5px; }
+.qp-risk-lv { margin-left: auto; font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 5px; }
+.qp-risk-lv.low    { color: var(--qp-green); background: rgba(0,212,126,0.1); }
+.qp-risk-lv.medium { color: var(--qp-amber); background: rgba(245,158,11,0.1); }
+.qp-risk-lv.high   { color: var(--qp-red);   background: rgba(239,68,68,0.1); }
+.qp-bar-track { height: 5px; background: rgba(255,255,255,0.05); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+.qp-bar-fill { height: 100%; border-radius: 999px; transition: width 0.7s cubic-bezier(0.22,1,0.36,1), background 0.4s; }
+.qp-factors { display: flex; flex-direction: column; gap: 7px; }
+.qp-factor { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 7px; background: rgba(255,255,255,0.03); }
+.qp-factor-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+.qp-factor-lbl { font-size: 11px; color: rgba(255,255,255,0.4); flex: 1; }
+.qp-factor-imp { font-size: 10.5px; font-weight: 700; font-family: var(--mono); }
+
+/* Crypto guard card */
+.qp-crypto-card { background: #080d17; border: 0.5px solid rgba(255,255,255,0.07); border-radius: 16px; overflow: hidden; }
+.qp-crypto-body { padding: 14px 20px; }
+.qp-crypto-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 0.5px solid rgba(255,255,255,0.04); }
+.qp-crypto-row:last-child { border-bottom: none; }
+.qp-crypto-key { font-size: 11.5px; color: rgba(255,255,255,0.32); }
+.qp-crypto-val { font-size: 10.5px; font-family: var(--mono); color: var(--blue); background: rgba(59,158,255,0.07); padding: 2px 7px; border-radius: 4px; }
+.qp-crypto-val.ok { color: var(--qp-green); background: rgba(0,212,126,0.07); }
+
+/* Stat cards row */
+.qp-stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.qp-stat-card { background: #080d17; border: 0.5px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 22px 20px; cursor: default; transition: border-color .2s, transform .2s; position: relative; overflow: hidden; }
+.qp-stat-card:hover { border-color: rgba(59,158,255,0.22); transform: translateY(-2px); }
+.qp-stat-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--blue),transparent); opacity:0; transition:opacity .2s; }
+.qp-stat-card:hover::after { opacity:1; }
+.qp-stat-icon { width: 30px; height: 30px; border-radius: 8px; margin-bottom: 14px; display: flex; align-items: center; justify-content: center; background: rgba(59,158,255,0.08); border: 0.5px solid rgba(59,158,255,0.15); }
+.qp-stat-icon svg { width: 14px; height: 14px; }
+.qp-stat-num { font-size: 30px; font-weight: 800; letter-spacing: -0.05em; color: #fff; line-height: 1; margin-bottom: 5px; }
+.qp-stat-lbl { font-size: 11.5px; color: rgba(255,255,255,0.28); letter-spacing: -0.01em; }
+.qp-stat-sub { font-size: 10px; color: rgba(255,255,255,0.15); margin-top: 3px; font-family: var(--mono); }
+
+/* API section */
+.qp-api-section { margin-top: 72px; }
+.qp-api-h { font-size: 26px; font-weight: 700; color: #fff; letter-spacing: -0.04em; margin-bottom: 6px; }
+.qp-api-sub { font-size: 13px; color: rgba(255,255,255,0.32); margin-bottom: 28px; }
+.qp-api-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.qp-code-card { background: #050810; border: 0.5px solid rgba(255,255,255,0.07); border-radius: 14px; overflow: hidden; }
+.qp-code-hdr { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; border-bottom: 0.5px solid rgba(255,255,255,0.05); }
+.qp-code-lang { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.28); font-family: var(--mono); }
+.qp-code-dots { display: flex; gap: 5px; }
+.qp-code-dots span { width: 9px; height: 9px; border-radius: 50%; }
+.qp-code-body { padding: 18px 20px; font-family: var(--mono); font-size: 11.5px; line-height: 1.8; }
+.qp-code-body .kw  { color: #7dd3fc; }
+.qp-code-body .str { color: #86efac; }
+.qp-code-body .cmt { color: rgba(255,255,255,0.2); font-style: italic; }
+.qp-code-body .fn  { color: #fbbf24; }
+.qp-code-body .num { color: #f9a8d4; }
+.qp-code-body .key { color: rgba(255,255,255,0.5); }
+
+.qp-resp-card { background: #050810; border: 0.5px solid rgba(255,255,255,0.07); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.qp-resp-tabs { display: flex; border-bottom: 0.5px solid rgba(255,255,255,0.05); }
+.qp-resp-tab { padding: 10px 16px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; color: rgba(255,255,255,0.28); border: none; border-bottom: 2px solid transparent; background: none; font-family: var(--mono); transition: color .15s, border-color .15s; }
+.qp-resp-tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+.qp-resp-body { padding: 18px 20px; font-family: var(--mono); font-size: 11.5px; line-height: 1.85; flex: 1; }
+.qp-resp-body .ok  { color: var(--qp-green); }
+.qp-resp-body .val { color: rgba(255,255,255,0.65); }
+.qp-resp-body .key { color: rgba(255,255,255,0.35); }
+.qp-resp-body .num { color: #f9a8d4; }
+.qp-resp-body .str { color: #86efac; }
+
+/* CTA bar */
+.qp-cta-bar { margin-top: 52px; padding: 34px 38px; background: linear-gradient(135deg,rgba(59,158,255,0.07),rgba(59,158,255,0.02)); border: 0.5px solid rgba(59,158,255,0.17); border-radius: 18px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.qp-cta-text { flex: 1; }
+.qp-cta-h { font-size: 20px; font-weight: 700; color: #fff; letter-spacing: -0.03em; margin-bottom: 5px; }
+.qp-cta-p { font-size: 13px; color: rgba(255,255,255,0.32); }
+.qp-cta-actions { display: flex; gap: 9px; flex-shrink: 0; }
+.qp-btn-primary { background: var(--blue); color: #fff; font-size: 13px; font-weight: 700; padding: 10px 22px; border-radius: 8px; border: none; cursor: pointer; font-family: var(--font); letter-spacing: -0.02em; transition: opacity .15s, transform .15s; }
+.qp-btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+.qp-btn-ghost { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.55); font-size: 13px; font-weight: 600; padding: 10px 22px; border-radius: 8px; border: 0.5px solid rgba(255,255,255,0.09); cursor: pointer; font-family: var(--font); letter-spacing: -0.02em; transition: background .15s, color .15s; }
+.qp-btn-ghost:hover { background: rgba(255,255,255,0.09); color: #fff; }
+
+/* Modal */
+.qp-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(8px); z-index: 500; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .22s; }
+.qp-overlay.open { opacity: 1; pointer-events: all; }
+.qp-modal { background: #0d1420; border: 0.5px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 34px; width: 500px; max-width: 90vw; transform: translateY(20px); transition: transform .28s cubic-bezier(0.22,1,0.36,1); position: relative; }
+.qp-overlay.open .qp-modal { transform: translateY(0); }
+.qp-modal-x { position: absolute; right: 18px; top: 16px; background: rgba(255,255,255,0.06); border: none; color: rgba(255,255,255,0.45); width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-size: 15px; display: flex; align-items: center; justify-content: center; transition: background .15s; }
+.qp-modal-x:hover { background: rgba(255,255,255,0.11); }
+.qp-modal-title { font-size: 20px; font-weight: 700; color: #fff; letter-spacing: -0.04em; margin-bottom: 5px; }
+.qp-modal-sub { font-size: 12.5px; color: rgba(255,255,255,0.32); margin-bottom: 24px; }
+.qp-fg { margin-bottom: 14px; }
+.qp-lbl { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.38); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 7px; display: block; }
+.qp-input { width: 100%; background: rgba(255,255,255,0.05); border: 0.5px solid rgba(255,255,255,0.11); border-radius: 8px; padding: 11px 13px; color: #fff; font-family: var(--font); font-size: 13.5px; outline: none; transition: border-color .15s; }
+.qp-input:focus { border-color: rgba(59,158,255,0.45); }
+.qp-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.qp-select { width: 100%; background: rgba(255,255,255,0.05); border: 0.5px solid rgba(255,255,255,0.11); border-radius: 8px; padding: 11px 13px; color: #fff; font-family: var(--font); font-size: 13.5px; outline: none; cursor: pointer; -webkit-appearance: none; }
+.qp-result { background: rgba(0,212,126,0.05); border: 0.5px solid rgba(0,212,126,0.18); border-radius: 9px; padding: 14px; margin-top: 14px; display: none; }
+.qp-result.show { display: block; }
+.qp-result-title { font-size: 10.5px; font-weight: 700; color: var(--qp-green); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 9px; }
+.qp-result pre { font-family: var(--mono); font-size: 10.5px; color: rgba(255,255,255,0.5); line-height: 1.7; white-space: pre-wrap; word-break: break-all; }
+
+@media (max-width: 960px) {
+  .qp-grid { grid-template-columns: 1fr; }
+  .qp-stat-row { grid-template-columns: 1fr 1fr; }
+  .qp-api-grid { grid-template-columns: 1fr; }
+  .qp-cta-bar { flex-direction: column; align-items: flex-start; }
+  .stack-row-item { grid-template-columns: 1fr; }
+  .industry-grid { grid-template-columns: 1fr; }
+  .gs-grid { grid-template-columns: repeat(2,1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- CREDIT BADGE -->
+<div style="position:fixed;bottom:24px;right:24px;z-index:9999;background:rgba(10,12,20,0.92);border:0.5px solid rgba(59,158,255,0.3);border-radius:10px;padding:10px 16px;backdrop-filter:blur(12px);">
+  <div style="font-size:10px;color:rgba(255,255,255,0.35);font-family:'JetBrains Mono',monospace;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:3px;">Created by</div>
+  <div style="font-size:13px;font-weight:700;color:#fff;letter-spacing:-0.02em;">Iqbal Rafi Rozaky</div>
+  <div style="font-size:10px;color:rgba(59,158,255,0.7);margin-top:2px;font-family:'JetBrains Mono',monospace;">@airdroplevia · Levia</div>
+</div>
+
+<!-- ANNOUNCE -->
+<div class="announce" id="ann">
+  QuantumPay × Levia — Quantum-Safe Payments, Now in Public Beta →
+  <button class="announce-x" onclick="document.getElementById('ann').remove()">×</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <svg viewBox="0 0 28 28" fill="none"><path d="M14 3C9 3 5 7.2 5 12.4c0 3.8 2 7 5.2 9L14 25l3.8-3.6C21 19.4 23 16.2 23 12.4 23 7.2 19 3 14 3z" fill="#3b9eff"/><circle cx="14" cy="12" r="3.5" fill="#fff"/></svg>
+    Levia
+  </a>
+  <div class="nav-center">
+    <button class="nav-item">Platform <span class="nav-plus">+</span></button>
+    <button class="nav-item">Solutions <span class="nav-plus">+</span></button>
+    <button class="nav-item">Developers <span class="nav-plus">+</span></button>
+    <button class="nav-item" onclick="document.getElementById('quantumpay').scrollIntoView({behavior:'smooth'})">QuantumPay</button>
+    <button class="nav-item">Resources <span class="nav-plus">+</span></button>
+  </div>
+  <a class="nav-cta" href="#quantumpay">Try QuantumPay</a>
+</nav>
+
+<!-- EYEBROW -->
+<div class="eyebrow">The economy, rebuilt on integrity — by Iqbal Rafi Rozaky</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    Levia is the only platform where assets,<br>
+    data, and permissions can be owned,<br>
+    programmed, and verified. The result?<br>
+    <span class="chip">
+      <span class="chip-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg></span>
+      <span class="chip-label"><span class="chip-swap" id="sw1"><span class="chip-word">Superior products</span></span></span>
+    </span>,
+    <span class="chip">
+      <span class="chip-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+      <span class="chip-label"><span class="chip-swap" id="sw2"><span class="chip-word">real user trust</span></span></span>
+    </span><br>
+    and <span class="chip">
+      <span class="chip-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><line x1="12" y1="7.5" x2="5.5" y2="16.5"/><line x1="12" y1="7.5" x2="18.5" y2="16.5"/></svg></span>
+      <span class="chip-label"><span class="chip-swap" id="sw3"><span class="chip-word">value that's shared</span></span></span>
+    </span>,<br>not extracted.
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features-section">
+  <div class="feature-row" data-text="Ownable by design"><div class="feat-title"></div><div class="feat-icon"><svg fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div></div>
+  <div class="feature-row" data-text="Verifiable by default"><div class="feat-title"></div><div class="feat-icon"><svg fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div></div>
+  <div class="feature-row" data-text="Quantum-safe by default"><div class="feat-title"></div><div class="feat-icon"><svg fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div></div>
+  <div class="feature-row" data-text="Business ready"><div class="feat-title"></div><div class="feat-icon"><svg fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div></div>
+  <div class="feature-row" data-text="High-performing without trade-offs"><div class="feat-title"></div><div class="feat-icon"><svg fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div></div>
+</div>
+
+<!-- STACK -->
+<div class="stack-section">
+  <div class="stack-section-label reveal">The Levia Stack</div>
+  <h2 class="stack-section-h2 reveal">Innovation, engineered.</h2>
+  <div class="stack-rows" id="stackRows"></div>
+</div>
+
+<!-- ════ QUANTUMPAY SECTION ════ -->
+<div class="qp-section" id="quantumpay">
+  <div class="qp-inner">
+
+    <div class="qp-header reveal">
+      <div class="qp-eyebrow"><span class="qp-eyebrow-dot"></span>QuantumPay × Levia — Live</div>
+      <h2 class="qp-h1">The world's first<br><span class="accent">quantum-safe</span><br>payment gateway.</h2>
+      <p class="qp-sub">Hybrid ECDSA-P256 + Dilithium3 cryptography. AI risk scoring with full explainability. Fiat + crypto natively. Built on Levia — ready for the post-quantum era.</p>
+    </div>
+
+    <!-- Feed + Right -->
+    <div class="qp-grid reveal">
+      <div class="qp-feed-card">
+        <div class="qp-card-hdr">
+          <span class="qp-card-title">Live Transactions</span>
+          <span class="qp-live-badge"><span class="qp-live-dot"></span>Live</span>
+        </div>
+        <div class="qp-feed" id="qpFeed"></div>
+        <div class="qp-feed-footer">
+          <div class="qp-fstat"><div class="qp-fstat-val" id="sTotal">0</div><div class="qp-fstat-lbl">Total</div></div>
+          <div class="qp-divider"></div>
+          <div class="qp-fstat"><div class="qp-fstat-val" id="sApprove" style="color:var(--qp-green)">0</div><div class="qp-fstat-lbl">Approved</div></div>
+          <div class="qp-divider"></div>
+          <div class="qp-fstat"><div class="qp-fstat-val" id="sFlag" style="color:var(--qp-amber)">0</div><div class="qp-fstat-lbl">Flagged</div></div>
+          <div class="qp-divider"></div>
+          <div class="qp-fstat"><div class="qp-fstat-val" id="sBlock" style="color:var(--qp-red)">0</div><div class="qp-fstat-lbl">Blocked</div></div>
+        </div>
+      </div>
+
+      <div class="qp-right">
+        <div class="qp-risk-card">
+          <div class="qp-card-hdr"><span class="qp-card-title">AI Risk Engine</span></div>
+          <div class="qp-risk-body">
+            <div class="qp-risk-label">Current Risk Score</div>
+            <div class="qp-risk-score-row">
+              <div class="qp-risk-num" id="riskNum">0.09</div>
+              <div class="qp-risk-unit">/ 1.00</div>
+              <div class="qp-risk-lv low" id="riskLv">LOW</div>
+            </div>
+            <div class="qp-bar-track"><div class="qp-bar-fill" id="riskBar" style="width:9%;background:var(--qp-green)"></div></div>
+            <div class="qp-factors" id="riskFactors">
+              <div class="qp-factor"><span class="qp-factor-dot" style="background:var(--qp-green)"></span><span class="qp-factor-lbl">Nominal transaksi normal</span><span class="qp-factor-imp" style="color:var(--qp-green)">+0.00</span></div>
+              <div class="qp-factor"><span class="qp-factor-dot" style="background:var(--qp-green)"></span><span class="qp-factor-lbl">Jam operasional normal</span><span class="qp-factor-imp" style="color:var(--qp-green)">+0.00</span></div>
+              <div class="qp-factor"><span class="qp-factor-dot" style="background:rgba(255,255,255,0.18)"></span><span class="qp-factor-lbl">Frekuensi normal</span><span class="qp-factor-imp" style="color:rgba(255,255,255,0.25)">+0.00</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="qp-crypto-card">
+          <div class="qp-card-hdr"><span class="qp-card-title">Crypto Guard</span></div>
+          <div class="qp-crypto-body">
+            <div class="qp-crypto-row"><span class="qp-crypto-key">Classical layer</span><span class="qp-crypto-val ok">ECDSA-P256 ✓</span></div>
+            <div class="qp-crypto-row"><span class="qp-crypto-key">PQC layer</span><span class="qp-crypto-val ok">Dilithium3 ✓</span></div>
+            <div class="qp-crypto-row"><span class="qp-crypto-key">Audit chain</span><span class="qp-crypto-val ok">SHA3-256 ✓</span></div>
+            <div class="qp-crypto-row"><span class="qp-crypto-key">Payload hash</span><span class="qp-crypto-val" id="hashPrev" style="font-size:9px">a3f9d2c1...</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stat row -->
+    <div class="qp-stat-row reveal">
+      <div class="qp-stat-card">
+        <div class="qp-stat-icon"><svg fill="none" stroke="#3b9eff" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="qp-stat-num">2</div>
+        <div class="qp-stat-lbl">Crypto Layers</div>
+        <div class="qp-stat-sub">ECDSA + Dilithium3</div>
+      </div>
+      <div class="qp-stat-card">
+        <div class="qp-stat-icon"><svg fill="none" stroke="#3b9eff" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+        <div class="qp-stat-num">7</div>
+        <div class="qp-stat-lbl">Security Layers</div>
+        <div class="qp-stat-sub">per request pipeline</div>
+      </div>
+      <div class="qp-stat-card">
+        <div class="qp-stat-icon"><svg fill="none" stroke="#3b9eff" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div class="qp-stat-num">&lt;1ms</div>
+        <div class="qp-stat-lbl">Risk Scoring</div>
+        <div class="qp-stat-sub">per transaction</div>
+      </div>
+    </div>
+
+    <!-- API demo -->
+    <div class="qp-api-section reveal">
+      <div class="qp-api-h">Simple to integrate.</div>
+      <div class="qp-api-sub">Sign locally. Submit. Get quantum-safe, AI-scored results in milliseconds.</div>
+      <div class="qp-api-grid">
+        <div class="qp-code-card">
+          <div class="qp-code-hdr">
+            <span class="qp-code-lang">Python · Sign & Submit</span>
+            <div class="qp-code-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+          </div>
+          <div class="qp-code-body">
+<span class="cmt"># Sign payload with hybrid keys</span>
+<span class="kw">from</span> app.core.crypto <span class="kw">import</span> crypto_engine
+
+payload = {
+  <span class="str">"merchant_id"</span>: <span class="str">"mrc_xxx"</span>,
+  <span class="str">"amount_fiat"</span>: <span class="num">1_500_000</span>,
+  <span class="str">"currency_fiat"</span>: <span class="str">"IDR"</span>,
+  <span class="str">"type"</span>: <span class="str">"fiat"</span>,
+}
+
+sig = crypto_engine.<span class="fn">sign_transaction</span>(
+  payload, private_key
+)
+
+<span class="cmt"># Submit to QuantumPay</span>
+resp = requests.<span class="fn">post</span>(
+  <span class="str">"https://api.quantumpay.id/v1/transactions"</span>,
+  json={
+    **payload,
+    <span class="str">"signature"</span>: sig.<span class="fn">to_dict</span>(),
+    <span class="str">"reference_id"</span>: <span class="str">"ORDER-001"</span>,
+  }
+)
+          </div>
+        </div>
+        <div class="qp-resp-card">
+          <div class="qp-resp-tabs">
+            <button class="qp-resp-tab active" onclick="switchTab(this,'approve')">APPROVE</button>
+            <button class="qp-resp-tab" onclick="switchTab(this,'flag')">FLAG</button>
+            <button class="qp-resp-tab" onclick="switchTab(this,'block')">BLOCK</button>
+          </div>
+          <div class="qp-resp-body" id="respBody">
+<span class="key">{</span>
+  <span class="key">"success"</span>: <span class="ok">true</span>,
+  <span class="key">"data"</span>: <span class="key">{</span>
+    <span class="key">"status"</span>: <span class="str">"approved"</span>,
+    <span class="key">"decision"</span>: <span class="ok">"APPROVE"</span>,
+    <span class="key">"crypto_verified"</span>: <span class="ok">true</span>,
+    <span class="key">"risk_assessment"</span>: <span class="key">{</span>
+      <span class="key">"risk_score"</span>: <span class="num">0.05</span>,
+      <span class="key">"risk_level"</span>: <span class="str">"low"</span>
+    <span class="key">}</span>,
+    <span class="key">"audit_hash"</span>: <span class="str">"a3f9d2..."</span>
+  <span class="key">}</span>
+<span class="key">}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="qp-cta-bar reveal">
+      <div class="qp-cta-text">
+        <div class="qp-cta-h">Ready to go quantum-safe?</div>
+        <div class="qp-cta-p">Register your merchant in 30 seconds. Keys generated instantly. No setup fee.</div>
+      </div>
+      <div class="qp-cta-actions">
+        <button class="qp-btn-primary" onclick="openModal()">Register Merchant</button>
+        <button class="qp-btn-ghost">View on GitHub</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- INDUSTRY -->
+<div class="industry-section">
+  <div class="reveal">
+    <div class="section-label">Solutions</div>
+    <h2 class="section-h2">Industry transformation<br>powered by Levia</h2>
+    <p class="section-sub">The Levia Stack — including QuantumPay — serves modern industries with composability built in from day one.</p>
+  </div>
+  <div class="industry-grid reveal">
+    <div class="ind-card"><div class="ind-num">01</div><div class="ind-title">Institutions &amp;<br>Capital Markets</div><ul class="ind-list"><li>Quantum-safe transaction signing</li><li>Scalable asset management</li><li>Tamper-evident audit trails</li></ul><span class="ind-link">Explore Levia for Institutions <span class="ind-link-arr">→</span></span></div>
+    <div class="ind-card"><div class="ind-num">02</div><div class="ind-title">Decentralized<br>Finance</div><ul class="ind-list"><li>Hybrid fiat + crypto payments</li><li>AI fraud scoring on every tx</li><li>Cross-platform interoperability</li></ul><span class="ind-link">Explore Levia for DeFi <span class="ind-link-arr">→</span></span></div>
+    <div class="ind-card"><div class="ind-num">03</div><div class="ind-title">Artificial<br>Intelligence</div><ul class="ind-list"><li>Privacy-first data pipelines</li><li>Explainable AI risk decisions</li><li>OJK-ready audit logging</li></ul><span class="ind-link">Explore Levia for AI <span class="ind-link-arr">→</span></span></div>
+    <div class="ind-card"><div class="ind-num">04</div><div class="ind-title">Fintech &amp;<br>Payments</div><ul class="ind-list"><li>QRIS & Virtual Account support</li><li>Post-quantum cryptography ready</li><li>Millisecond risk scoring</li></ul><span class="ind-link">Explore QuantumPay for Fintech <span class="ind-link-arr">→</span></span></div>
+  </div>
+</div>
+
+<!-- GET STARTED -->
+<div class="gs-section">
+  <div class="reveal">
+    <div class="section-label">Get started</div>
+    <h2 class="section-h2">Four paths in.</h2>
+  </div>
+  <div class="gs-grid reveal">
+    <div class="gs-card" onclick="openModal()">
+      <div class="gs-icon"><svg fill="none" stroke="#3b9eff" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+      <h4>Register Merchant</h4>
+      <p>Get your quantum-safe keypair and merchant ID instantly — start accepting payments in 30 seconds.</p>
+      <div class="gs-link">Register now →</div>
+    </div>
+    <div class="gs-card">
+      <div class="gs-icon"><svg fill="none" stroke="#3b9eff" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+      <h4>Start integrating</h4>
+      <p>Python SDK ready. Sign transactions locally, submit to QuantumPay, get results in &lt;100ms.</p>
+      <div class="gs-link">Read the docs →</div>
+    </div>
+    <div class="gs-card">
+      <div class="gs-icon"><svg fill="none" stroke="#3b9eff" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+      <h4>Try QuantumPay</h4>
+      <p>Interactive demo — submit a test transaction and see real AI risk scoring and hybrid crypto in action.</p>
+      <div class="gs-link" onclick="event.stopPropagation();openModal()">Open demo →</div>
+    </div>
+    <div class="gs-card">
+      <div class="gs-icon"><svg fill="none" stroke="#3b9eff" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+      <h4>Join the community</h4>
+      <p>Connect with builders on @airdroplevia Telegram and the Levia Discord ecosystem.</p>
+      <div class="gs-link">Join community →</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Levia</div>
+      <p class="footer-desc">The full stack for a new digital economy — including QuantumPay, the world's first quantum-safe payment gateway. Built by Iqbal Rafi Rozaky.</p>
+    </div>
+    <div class="footer-col"><h5>Platform</h5><ul><li><a href="#">Intro to Levia</a></li><li><a href="#">LeviaVM</a></li><li><a href="#">Wave</a></li><li><a href="#">Shield</a></li><li><a href="#quantumpay">QuantumPay</a></li></ul></div>
+    <div class="footer-col"><h5>Solutions</h5><ul><li><a href="#">Institutions</a></li><li><a href="#">DeFi</a></li><li><a href="#">AI</a></li><li><a href="#">Fintech</a></li></ul></div>
+    <div class="footer-col"><h5>QuantumPay</h5><ul><li><a href="#">API Docs</a></li><li><a href="#">Python SDK</a></li><li><a href="#">Risk Engine</a></li><li><a href="#">OJK Compliance</a></li></ul></div>
+    <div class="footer-col"><h5>Resources</h5><ul><li><a href="#">Blog</a></li><li><a href="#">GitHub</a></li><li><a href="#">Research</a></li><li><a href="#">Brand Kit</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>©2026 Levia Foundation. All rights reserved. &nbsp;·&nbsp; Designed &amp; Built by <strong style="color:rgba(255,255,255,0.55)">Iqbal Rafi Rozaky</strong></span>
+    <div class="footer-socials"><a href="#">Twitter / X</a><a href="#">Telegram</a><a href="#">GitHub</a></div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="qp-overlay" id="qpOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="qp-modal">
+    <button class="qp-modal-x" onclick="closeModal()">×</button>
+    <div class="qp-modal-title">Register Merchant</div>
+    <div class="qp-modal-sub">Get your quantum-safe keypair instantly. Private key never leaves your device.</div>
+    <div class="qp-fg"><label class="qp-lbl">Business Name</label><input class="qp-input" id="mName" placeholder="PT Quantum Digital Indonesia" /></div>
+    <div class="qp-fg"><label class="qp-lbl">Email</label><input class="qp-input" id="mEmail" type="email" placeholder="hello@yourbusiness.com" /></div>
+    <div class="qp-row2">
+      <div class="qp-fg"><label class="qp-lbl">Business Type</label><select class="qp-select" id="mType"><option value="retail">Retail</option><option value="fintech">Fintech</option><option value="crypto">Crypto</option><option value="enterprise">Enterprise</option></select></div>
+      <div class="qp-fg"><label class="qp-lbl">Payment Mode</label><select class="qp-select" id="mMode"><option value="fiat">Fiat (IDR)</option><option value="hybrid">Hybrid (IDR+Crypto)</option><option value="crypto">Crypto only</option></select></div>
+    </div>
+    <button class="qp-btn-primary" style="width:100%;margin-top:4px" onclick="simulateRegister()">Generate Quantum-Safe Keypair →</button>
+    <div class="qp-result" id="mResult">
+      <div class="qp-result-title">✓ Merchant Registered — Keypair Generated</div>
+      <pre id="mResultPre"></pre>
+    </div>
+  </div>
+</div>
+
+<script>
+/* CHIP SWAP */
+const swaps = [
+  { id:'sw1', words:['Superior products','Quantum-safe payments','Powerful tooling'] },
+  { id:'sw2', words:['real user trust','true ownership','full transparency'] },
+  { id:'sw3', words:["value that's shared",'wealth distributed','power returned'] },
+];
+swaps.forEach(({ id, words }, si) => {
+  let idx = 0;
+  const el = document.getElementById(id);
+  el.innerHTML = `<span class="chip-word">${words[0]}</span>`;
+  setInterval(() => {
+    const old = el.querySelector('.chip-word');
+    idx = (idx + 1) % words.length;
+    if (old) { old.classList.add('exiting'); setTimeout(() => { el.innerHTML = `<span class="chip-word">${words[idx]}</span>`; }, 280); }
+  }, 3200 + si * 400);
+});
+
+/* CHAR ANIMATION */
+document.querySelectorAll('.feature-row').forEach(row => {
+  const text = row.dataset.text, titleEl = row.querySelector('.feat-title');
+  let html = '';
+  for (let i = 0; i < text.length; i++) { if (text[i]===' ') html+=`<span class="char space">&nbsp;</span>`; else html+=`<span class="char">${text[i]}</span>`; }
+  titleEl.innerHTML = html;
+});
+const featObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const row = entry.target, chars = row.querySelectorAll('.char'), icon = row.querySelector('.feat-icon');
+    chars.forEach((c,i) => setTimeout(()=>c.classList.add('revealed'), i*72));
+    setTimeout(()=>icon.classList.add('revealed'), chars.length*72+120);
+    featObs.unobserve(row);
+  });
+}, { threshold:0.2, rootMargin:'0px 0px -40px 0px' });
+document.querySelectorAll('.feature-row').forEach(r => featObs.observe(r));
+document.querySelectorAll('.feature-row').forEach(row => {
+  const icon = row.querySelector('.feat-icon');
+  row.addEventListener('mouseenter', ()=>{ if(icon.classList.contains('revealed')) icon.style.transform='scale(1.07)'; });
+  row.addEventListener('mouseleave', ()=>{ icon.style.transform='scale(1)'; });
+});
+
+/* STACK */
+const stacks = [
+  { num:'01', name:'Levia',      title:'ASSET AND SERVICE COORDINATION',  desc:'The foundation layer for ownable digital assets and programmable services at global scale.',           tag:'Core',     layers:3 },
+  { num:'02', name:'Wave',       title:'TRUSTED DATA LAYER',              desc:'Decentralized blob storage that makes data verifiable, available, and persistent.',                    tag:'Data',     layers:2 },
+  { num:'03', name:'Shield',     title:'DATA SECURITY & ENCRYPTION',      desc:'Programmable encryption with threshold decryption and fine-grained access control.',                   tag:'Security', layers:2 },
+  { num:'04', name:'Nexus',      title:'VERIFIABLE OFFCHAIN COMPUTE',     desc:'Trusted execution environments that bring offchain computation with onchain verification.',            tag:'Compute',  layers:4 },
+  { num:'05', name:'QuantumPay', title:'QUANTUM-SAFE PAYMENT GATEWAY',    desc:'Hybrid ECDSA-P256 + Dilithium3 payment gateway with AI risk scoring — the only post-quantum-ready payment layer for fiat and crypto.', tag:'Payments', layers:3 },
+  { num:'06', name:'DeepVault',  title:'PROGRAMMABLE LIQUIDITY LAYER',    desc:'Native central limit order book enabling deep, composable liquidity for any asset.',                  tag:'Finance',  layers:2 },
+  { num:'07', name:'LeviaNS',    title:'IDENTITY MANAGEMENT',             desc:'Human-readable names and onchain identities that compose across every Levia application.',             tag:'Identity', layers:1 },
+];
+const logoSvg = `<svg viewBox="0 0 28 28" fill="none"><path d="M14 3C9 3 5 7.2 5 12.4c0 3.8 2 7 5.2 9L14 25l3.8-3.6C21 19.4 23 16.2 23 12.4 23 7.2 19 3 14 3z" fill="#3b9eff"/><circle cx="14" cy="12" r="3.5" fill="#fff"/></svg>`;
+const stackRows = document.getElementById('stackRows');
+stacks.forEach((s, i) => {
+  const isQP = s.name === 'QuantumPay';
+  stackRows.innerHTML += `
+  <div class="stack-row-item" ${isQP?'style="border-color:rgba(59,158,255,0.18)"':''}>
+    <div class="stack-info">
+      <div class="s-num">${s.num}</div>
+      <div class="s-name" ${isQP?'style="color:var(--blue)"':''}>${s.name}</div>
+      <div class="s-desc">${s.desc}</div>
+      <div class="s-tag" ${isQP?'style="background:rgba(59,158,255,0.16);border-color:rgba(59,158,255,0.45)"':''}>${s.tag}</div>
+      ${isQP?`<div style="margin-top:14px"><a href="#quantumpay" style="font-size:12px;font-weight:700;color:var(--blue);text-decoration:none">Explore QuantumPay →</a></div>`:''}
+    </div>
+    <div class="stack-panel">
+      <div class="panel-hdr"><div class="panel-hdr-num">${s.num}</div><div class="panel-hdr-title">${s.title}</div></div>
+      <div class="panel-canvas-wrap"><canvas id="cv${i}"></canvas></div>
+      <div class="panel-ftr"><div class="panel-ftr-icon">${logoSvg}</div><div class="panel-ftr-name">${s.name}</div></div>
+    </div>
+  </div>`;
+});
+
+/* ISO ENGINE */
+class IsoScene {
+  constructor(canvas, layers) {
+    this.canvas=canvas; this.ctx=canvas.getContext('2d'); this.layers=layers; this.dots=[];
+    this.resize(); this.spawnDots(); requestAnimationFrame(()=>this.frame());
+  }
+  resize() { const w=this.canvas.parentElement; this.W=this.canvas.width=w.offsetWidth; this.H=this.canvas.height=w.offsetHeight; }
+  iso(gx,gy,gz) { const tW=44,tH=25,lH=22; return {x:this.W*0.5+(gx-gy)*(tW/2),y:this.H*0.64+(gx+gy)*(tH/2)-gz*lH}; }
+  drawGrid() {
+    const C=4,R=4;
+    for(let z=0;z<this.layers;z++){
+      const a=0.07+z*0.04; this.ctx.strokeStyle=`rgba(255,255,255,${a})`; this.ctx.lineWidth=0.7;
+      for(let r=0;r<=R;r++){this.ctx.beginPath();for(let c=0;c<=C;c++){const p=this.iso(c,r,z);c?this.ctx.lineTo(p.x,p.y):this.ctx.moveTo(p.x,p.y);}this.ctx.stroke();}
+      for(let c=0;c<=C;c++){this.ctx.beginPath();for(let r=0;r<=R;r++){const p=this.iso(c,r,z);r?this.ctx.lineTo(p.x,p.y):this.ctx.moveTo(p.x,p.y);}this.ctx.stroke();}
+      if(z>0){this.ctx.strokeStyle='rgba(255,255,255,0.04)';this.ctx.setLineDash([2,6]);[[0,0],[4,0],[0,4],[4,4]].forEach(([gx,gy])=>{const t=this.iso(gx,gy,z),b=this.iso(gx,gy,z-1);this.ctx.beginPath();this.ctx.moveTo(t.x,t.y);this.ctx.lineTo(b.x,b.y);this.ctx.stroke();});this.ctx.setLineDash([]);}
+    }
+  }
+  newDot(prog=0){const C=4,R=4,z=Math.floor(Math.random()*this.layers);let getPos;if(Math.random()>.5){const r=Math.floor(Math.random()*(R+1));getPos=t=>this.iso(t*C,r,z);}else{const c=Math.floor(Math.random()*(C+1));getPos=t=>this.iso(c,t*R,z);}return{getPos,progress:prog,speed:0.003+Math.random()*0.003};}
+  spawnDots(){this.dots=[];for(let i=0;i<2+this.layers;i++)this.dots.push(this.newDot(Math.random()*0.85));}
+  drawDot(d){const p=d.getPos(d.progress),r=3.5;const g=this.ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r*4);g.addColorStop(0,'rgba(59,158,255,0.55)');g.addColorStop(1,'rgba(59,158,255,0)');this.ctx.beginPath();this.ctx.fillStyle=g;this.ctx.arc(p.x,p.y,r*4,0,Math.PI*2);this.ctx.fill();this.ctx.beginPath();this.ctx.fillStyle='#3b9eff';this.ctx.arc(p.x,p.y,r,0,Math.PI*2);this.ctx.fill();this.ctx.beginPath();this.ctx.fillStyle='rgba(255,255,255,0.85)';this.ctx.arc(p.x,p.y,r*.38,0,Math.PI*2);this.ctx.fill();}
+  frame(){const{ctx,W,H}=this;ctx.clearRect(0,0,W,H);this.drawGrid();this.dots.forEach((d,i)=>{d.progress+=d.speed;if(d.progress>=1)this.dots[i]=this.newDot(0);else this.drawDot(d);});requestAnimationFrame(()=>this.frame());}
+}
+window.addEventListener('load',()=>{ stacks.forEach((_,i)=>{const c=document.getElementById(`cv${i}`);if(c)new IsoScene(c,stacks[i].layers);}); });
+
+/* SCROLL REVEAL */
+const revealObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revealObs.unobserve(e.target);}});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+
+/* LIVE FEED */
+const merchants=['PT Digital Maju','Toko Elektronik Surabaya','CV Berkah Jaya','StartupX ID','UMKM Batik Jatim','Levia Finance','Koperasi Digital',
+  // UMKM Original
+  'PT Digital Maju', 'Toko Elektronik Surabaya', 'CV Berkah Jaya', 'StartupX ID', 
+  'UMKM Batik Jatim', 'Levia Finance', 'Koperasi Digital',
+  // UMKM Baru - Kuliner
+  'Warung Rasa Nusantara', 'Kopi Gunung Arjuna', 'Keripik Pisang Makmur', 'Sambal Bu Tatik',
+  'Ayam Geprek Juara', 'Es Teh Segar Abadi', 'Roti Manis Sejahtera', 'Kue Basah Mawar',
+  'Catering Dapur Ibu', 'Warung Soto Lamongan', 'Nasi Pecel Madiun', 'Gudeg Jogja Asli',
+  'Bakso Pak Kumis', 'Mie Ayam Barokah', 'Restoran Seafood Laut Segar', 'Rumah Makan Padang Minang',
+  'Warung Tegal Bahagia', 'Angkringan Jogja Asli', 'Kopi Kekinian Millennial', 'Bubble Tea Fresh Drink',
+  'Jus Buah Segar', 'Es Krim Homemade', 'Brownies Coklat Lumer', 'Donat Empuk Manis',
+  'Martabak Malam Lezat', 'Terang Bulan Spesial', 'Pisang Goreng Crispy', 'Tahu Walik Renyah',
+  'Tempe Mendoan Gurih', 'Kerupuk Udang Asli', 'Ikan Asap Tradisional', 'Dapur Sambal Nusantara',
+  'Minuman Herbal Wedang', 'Jamu Tradisional Sehat',
+  // UMKM - Fashion & Kerajinan
+  'Batik Canting Indah', 'Tas Rotan Bali', 'Kerajinan Kayu Jepara', 'Meubel Jati Lestari',
+  'Dekorasi Rumah Cantik', 'Studio Interior Kreatif', 'Konveksi Bintang Timur', 'Jahitan Indah Tailor',
+  'Sepatu Kulit Cirebon', 'Sandal Anyaman Lombok', 'Kaos Distro Anak Muda', 'Fashion Muslimah Anggun',
+  'Hijab Cantik Modern', 'Busana Batik Elegan', 'Sepatu Sneakers Lokal', 'Aksesoris Handmade Kreatif',
+  'Perhiasan Perak Bali', 'Souvenir Khas Daerah',
+  // UMKM - Jasa & Layanan
+  'Laundry Bersih Kilat', 'Bengkel Motor Jaya', 'Studio Foto Senyum Ceria', 'Percetakan Prima Grafika',
+  'Jasa Kurir Kilat', 'Ekspedisi Nusantara', 'Travel Umroh Amanah', 'Tour Wisata Alam',
+  'Homestay Desa Asri', 'Penginapan Murah Meriah', 'Hotel Melati Indah', 'Salon Kecantikan Ayu',
+  'Barbershop Gentlemen\'s Cut', 'Spa Relaksasi Harmoni', 'Jasa Pengetikan Kilat', 'Kursus Bahasa Inggris',
+  'Les Privat Matematika', 'Bimbingan Belajar Cerdas',
+  // Toko & Retail
+  'Toko Oleh-Oleh Trenggalek', 'Toko Kelontong Sumber Rejeki', 'Minimarket Harapan Baru',
+  'Grosir Sembako Murah', 'Toko Plastik Jaya Abadi', 'Toko Elektronik Mega Jaya', 'Service HP Kilat',
+  'Komputer Net Solution', 'Warnet Anak Muda', 'Game Center Galaxy', 'Printing Digital Express',
+  'Desain Grafis Kreativa', 'Percetakan Undangan Indah', 'Wedding Organizer Bahagia', 'Dekorasi Pelaminan Anggun',
+  'Toko Bunga Melati', 'Florist Cantik Indah', 'Fotokopi Cepat Murah', 'Alat Tulis Sekolah Jaya',
+  // Kesehatan & Herbal
+  'Klinik Herbal Sehat', 'Apotek Mandiri Farma', 'Toko Obat Tradisional Jaya', 'Produk Herbal Alam Lestari',
+  // Peternakan & Pertanian
+  'Peternakan Ayam Sejahtera', 'Susu Sapi Segar Boyolali', 'Telur Asli Kampung', 'Sayur Organik Hijau',
+  'Buah Segar Nusantara', 'AgroSmart Farming', 'AgroNova Biotech', 'AgroLink Supply', 'AgroSphere Farming',
+  'AgroNova Farming', 'AgroNova Supply',
+  // Mainan & Buku
+  'Mainan Edukatif Anak', 'Buku Bacaan Murah',
+  // Perusahaan Modern (QuantumX Labs dll)
+  'QuantumX Labs', 'NovaTech Solutions', 'GreenVolt Energy', 'FinSphere Capital', 'MedicoGen Health',
+  'AeroLink Systems', 'Cloudify Global', 'ChainBridge Finance', 'SolarRise Technologies', 'BioFuture Labs',
+  'SmartGrid Innovations', 'OceanBlue Robotics', 'SkyNetics AI', 'TerraNova Foods', 'HyperLoop Dynamics',
+  'EcoWave Power', 'DataPulse Analytics', 'CyberShield Security', 'NanoCore Materials', 'UrbanHive Mobility',
+  'StellarPay Fintech', 'NeuroLink Health', 'AquaPure Systems', 'VoltEdge Batteries', 'MetaVision AR',
+  'DroneX Logistics', 'CleanAir Tech', 'RoboWorks Automation', 'CloudBridge AI', 'FinNova Digital',
+  'MedSphere Diagnostics', 'GreenFuel Bioenergy', 'SkyPort Mobility', 'TerraLink Blockchain', 'QuantumMed Imaging',
+  'AgroNova Biotech', 'OceanGuard Marine', 'SolarHive Panels', 'DataStream Cloud', 'CyberNova Security',
+  'NanoMed Devices', 'UrbanVolt Transport', 'StellarChain Crypto', 'NeuroSphere AI', 'AgroLink Supply',
+  'AquaNova Water', 'VoltSphere Energy', 'MetaCore VR', 'DroneHive Delivery', 'CleanVolt Systems',
+  'RoboNova Tech', 'CloudSphere Data', 'FinCore Capital', 'MedNova Labs', 'GreenSphere Energy',
+  'SkyNova Aerospace', 'TerraSphere AI', 'QuantumSphere Computing', 'AgroSphere Farming', 'OceanSphere Robotics',
+  'SolarSphere Power', 'DataNova Analytics', 'CyberSphere Security', 'NanoSphere Materials', 'UrbanSphere Mobility',
+  'StellarSphere Finance', 'NeuroNova Health', 'AgroCore Biotech', 'AquaSphere Systems', 'VoltNova Batteries',
+  'MetaSphere AR', 'DroneSphere Logistics', 'CleanSphere Tech', 'RoboSphere Automation', 'CloudNova AI',
+  'FinSphere Digital', 'MedSphere Imaging', 'GreenNova Bioenergy', 'SkySphere Transport', 'TerraNova Blockchain',
+  'QuantumNova Labs', 'AgroNova Supply', 'OceanNova Marine', 'SolarNova Panels', 'DataSphere Cloud',
+  'CyberNova Tech', 'NanoNova Devices', 'UrbanNova Mobility', 'StellarNova Crypto', 'NeuroNova AI',
+  'AgroNova Farming', 'AquaNova Water', 'VoltNova Energy', 'MetaNova VR', 'DroneNova Delivery',
+  'CleanNova Systems', 'RoboNova Robotics', 'CloudNova Data', 'FinNova Capital', 'MedNova Diagnostics',
+  'GreenNova Energy', 'SkyNova Aerospace', 'TerraNova AI', 'QuantumNova Computing', 'AgroNova Biotech',
+  'OceanNova Robotics', 'SolarNova Power', 'DataNova Analytics', 'CyberNova Security', 'NanoNova Materials',
+  'UrbanNova Transport', 'StellarNova Finance', 'NeuroNova Health', 'AgroNova Supply', 'AquaNova Systems',
+  'VoltNova Batteries', 'MetaNova AR', 'DroneNova Logistics', 'CleanNova Tech', 'RoboNova Automation',
+  'CloudNova AI', 'FinNova Digital', 'MedNova Imaging', 'GreenNova Bioenergy', 'SkyNova Transport',
+  'TerraNova Blockchain', 'QuantumNova Labs', 'AgroNova Farming', 'OceanNova Marine', 'SolarNova Panels',
+  'DataNova Cloud', 'CyberNova Tech', 'NanoNova Devices', 'UrbanNova Mobility', 'StellarNova Crypto',
+  'NeuroNova AI', 'AgroNova Supply', 'AquaNova Water', 'VoltNova Energy', 'MetaNova VR',
+  'DroneNova Delivery', 'CleanNova Systems', 'RoboNova Robotics', 'CloudNova Data', 'FinNova Capital',
+  'MedNova Diagnostics', 'GreenNova Energy', 'SkyNova Aerospace', 'TerraNova AI', 'QuantumNova Computing',
+  'AgroNova Biotech', 'OceanNova Robotics', 'SolarNova Power', 'DataNova Analytics', 'CyberNova Security',
+  'NanoNova Materials', 'UrbanNova Transport', 'StellarNova Finance', 'NeuroNova Health', 'AgroNova Supply',
+  'AquaNova Systems', 'VoltNova Batteries', 'MetaNova AR', 'DroneNova Logistics', 'CleanNova Tech',
+  'RoboNova Automation', 'CloudNova AI', 'FinNova Digital', 'MedNova Imaging', 'GreenNova Bioenergy',
+  'SkyNova Transport'];
+const txTypes=[{type:'fiat',icon:'💳',label:'IDR'},{type:'crypto',icon:'⚡',label:'USDT'},{type:'hybrid',icon:'🔄',label:'IDR+USDT'}];
+const decisions=[{d:'APPROVE',b:'approve',w:6},{d:'FLAG',b:'flag',w:2},{d:'BLOCK',b:'block',w:1}];
+let cnt={total:0,approve:0,flag:0,block:0};
+
+function randAmt(type){
+  if(type==='fiat') return `Rp ${(Math.random()*9e6+2e5).toLocaleString('id-ID',{maximumFractionDigits:0})}`;
+  if(type==='crypto') return `${(Math.random()*800+20).toFixed(2)} USDT`;
+  return `Rp ${(Math.random()*3e6+1e5).toLocaleString('id-ID',{maximumFractionDigits:0})}`;
+}
+function pickDec(){const pool=decisions.flatMap(d=>Array(d.w).fill(d));return pool[Math.floor(Math.random()*pool.length)];}
+function fakeHash(){return [...Array(8)].map(()=>Math.floor(Math.random()*16).toString(16)).join('');}
+function riskScore(d){if(d==='APPROVE')return(Math.random()*0.38+0.05).toFixed(2);if(d==='FLAG')return(Math.random()*0.25+0.45).toFixed(2);return(Math.random()*0.2+0.76).toFixed(2);}
+
+function addTxn(){
+  const t=txTypes[Math.floor(Math.random()*txTypes.length)];
+  const dec=pickDec();
+  const merch=merchants[Math.floor(Math.random()*merchants.length)];
+  const amt=randAmt(t.type);
+  const score=riskScore(dec.d);
+  const hash=fakeHash();
+  const ref=`TXN-${Date.now().toString().slice(-6)}`;
+  cnt.total++; cnt[dec.d.toLowerCase()]++;
+
+  document.getElementById('sTotal').textContent=cnt.total;
+  document.getElementById('sApprove').textContent=cnt.approve;
+  document.getElementById('sFlag').textContent=cnt.flag;
+  document.getElementById('sBlock').textContent=cnt.block;
+  document.getElementById('hashPrev').textContent=hash+'...';
+
+  const sf=parseFloat(score);
+  document.getElementById('riskNum').textContent=score;
+  document.getElementById('riskBar').style.width=(sf*100)+'%';
+  let lv,col;
+  if(sf<0.45){lv='LOW';col='var(--qp-green)';}else if(sf<0.75){lv='MEDIUM';col='var(--qp-amber)';}else{lv='HIGH';col='var(--qp-red)';}
+  document.getElementById('riskBar').style.background=col;
+  const rlEl=document.getElementById('riskLv');
+  rlEl.textContent=lv; rlEl.className='qp-risk-lv '+lv.toLowerCase();
+
+  const fd=[
+    {l:'Nominal transaksi',i:(Math.random()*0.15).toFixed(2),c:sf>0.6?'var(--qp-amber)':'var(--qp-green)'},
+    {l:'Frekuensi transaksi',i:(Math.random()*0.1).toFixed(2),c:sf>0.75?'var(--qp-red)':'rgba(255,255,255,0.25)'},
+    {l:'Riwayat merchant',i:(-Math.random()*0.05).toFixed(2),c:'var(--qp-green)'},
+  ];
+  document.getElementById('riskFactors').innerHTML=fd.map(f=>`<div class="qp-factor"><span class="qp-factor-dot" style="background:${f.c}"></span><span class="qp-factor-lbl">${f.l}</span><span class="qp-factor-imp" style="color:${f.c}">${f.i>0?'+':''}${f.i}</span></div>`).join('');
+
+  const feed=document.getElementById('qpFeed');
+  const el=document.createElement('div');
+  el.className='qp-txn';
+  const amtColor=dec.d==='APPROVE'?'var(--qp-green)':dec.d==='FLAG'?'var(--qp-amber)':'var(--qp-red)';
+  el.innerHTML=`
+    <div class="qp-txn-icon ${t.type}">${t.icon}</div>
+    <div class="qp-txn-info">
+      <div class="qp-txn-ref">${merch} · ${ref}</div>
+      <div class="qp-txn-meta">${t.label} · score:${score} · ${hash}...</div>
+    </div>
+    <div class="qp-txn-right">
+      <div class="qp-txn-amount" style="color:${amtColor}">${amt}</div>
+      <div class="qp-badge ${dec.b}">${dec.d}</div>
+    </div>`;
+  feed.prepend(el);
+  const items=feed.querySelectorAll('.qp-txn');
+  if(items.length>7)items[items.length-1].remove();
+}
+setTimeout(()=>{addTxn();setInterval(addTxn,2200);},800);
+
+/* RESPONSE TABS */
+const responses={
+  approve:`<span class="key">{</span>\n  <span class="key">"success"</span>: <span class="ok">true</span>,\n  <span class="key">"data"</span>: <span class="key">{</span>\n    <span class="key">"status"</span>: <span class="str">"approved"</span>,\n    <span class="key">"decision"</span>: <span class="ok">"APPROVE"</span>,\n    <span class="key">"crypto_verified"</span>: <span class="ok">true</span>,\n    <span class="key">"risk_assessment"</span>: <span class="key">{</span>\n      <span class="key">"risk_score"</span>: <span class="num">0.05</span>,\n      <span class="key">"risk_level"</span>: <span class="str">"low"</span>\n    <span class="key">}</span>,\n    <span class="key">"audit_hash"</span>: <span class="str">"a3f9d2..."</span>\n  <span class="key">}</span>\n<span class="key">}</span>`,
+  flag:`<span class="key">{</span>\n  <span class="key">"success"</span>: <span class="ok">true</span>,\n  <span class="key">"data"</span>: <span class="key">{</span>\n    <span class="key">"status"</span>: <span class="str">"flagged"</span>,\n    <span class="key">"decision"</span>: <span class="val" style="color:var(--qp-amber)">"FLAG"</span>,\n    <span class="key">"review_required"</span>: <span class="ok">true</span>,\n    <span class="key">"risk_assessment"</span>: <span class="key">{</span>\n      <span class="key">"risk_score"</span>: <span class="num">0.58</span>,\n      <span class="key">"risk_level"</span>: <span class="str">"medium"</span>,\n      <span class="key">"top_factors"</span>: [\n        <span class="str">"Nominal 12x di atas rata-rata"</span>,\n        <span class="str">"Transaksi di luar jam operasional"</span>\n      ]\n    <span class="key">}</span>\n  <span class="key">}</span>\n<span class="key">}</span>`,
+  block:`<span class="key">{</span>\n  <span class="key">"success"</span>: <span class="ok">true</span>,\n  <span class="key">"data"</span>: <span class="key">{</span>\n    <span class="key">"status"</span>: <span class="str">"blocked"</span>,\n    <span class="key">"decision"</span>: <span class="val" style="color:var(--qp-red)">"BLOCK"</span>,\n    <span class="key">"block_reasons"</span>: [\n      <span class="str">"Volume sangat tinggi: 100 txn/jam"</span>,\n      <span class="str">"Nominal 600x di atas rata-rata"</span>\n    ],\n    <span class="key">"risk_assessment"</span>: <span class="key">{</span>\n      <span class="key">"risk_score"</span>: <span class="num">0.87</span>,\n      <span class="key">"risk_level"</span>: <span class="str">"critical"</span>\n    <span class="key">}</span>\n  <span class="key">}</span>\n<span class="key">}</span>`
+};
+function switchTab(btn,key){
+  document.querySelectorAll('.qp-resp-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('respBody').innerHTML=responses[key];
+}
+
+/* MODAL */
+function openModal(){document.getElementById('qpOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(){document.getElementById('qpOverlay').classList.remove('open');document.body.style.overflow='';}
+function simulateRegister(){
+  const name=document.getElementById('mName').value||'Merchant Demo';
+  const email=document.getElementById('mEmail').value||'demo@example.com';
+  const type=document.getElementById('mType').value;
+  const mode=document.getElementById('mMode').value;
+  const merchantId='mrc_'+[...Array(16)].map(()=>Math.floor(Math.random()*16).toString(16)).join('');
+  const pubKey=[...Array(32)].map(()=>Math.floor(Math.random()*256).toString(16).padStart(2,'0')).join('');
+  const result={
+    merchant_id:merchantId, name, email, type, mode, status:'active',
+    key_algorithm:'ECDSA-P256+Dilithium3-Hybrid',
+    ecdsa_public:'-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0...[truncated]\n-----END PUBLIC KEY-----',
+    dilithium_public_hex:pubKey+'...',
+    key_expires_at:new Date(Date.now()+90*86400000).toISOString().split('T')[0],
+    warning:'⚠️ Save your private key securely. Never share it.',
+  };
+  document.getElementById('mResultPre').textContent=JSON.stringify(result,null,2);
+  document.getElementById('mResult').classList.add('show');
+}
+</script>
+</body>
+</html>
